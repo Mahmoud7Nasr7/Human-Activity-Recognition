@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+.env
+.ipynb_checkpoints/
+
+# Dataset (local only)
+data/*
+!data/.gitkeep
+*.zip
+
+# Saved models
+results/saved_models/*.h5
+results/saved_models/*.keras
