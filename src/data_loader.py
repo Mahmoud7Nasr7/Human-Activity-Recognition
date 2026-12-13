@@ -19,6 +19,7 @@ ACTIVITY_LABELS = {
 
 def _load_signals(dataset_path: str, subset: str) -> np.ndarray:
     """Load the 9 inertial signal files for 'train' or 'test' -> (N, 128, 9)."""
+
     signals_dir = os.path.join(dataset_path, subset, "Inertial Signals")
     loaded_signals = []
 
@@ -27,20 +28,20 @@ def _load_signals(dataset_path: str, subset: str) -> np.ndarray:
         data = np.loadtxt(file_path, dtype=np.float32)
         loaded_signals.append(data)
 
-    # loaded_signals shape: (9, N, 128) -> transpose to (N, 128, 9)
-    return np.transpose(np.array(loaded_signals, dtype=np.float32), (1, 2, 0))
+  
+    return np.transpose(np.array(loaded_signals, dtype=np.float32), (1, 2, 0)) #format to (N, 128, 9) 
 
 
 def load_uci_har_dataset(dataset_path: str = "data/UCI HAR Dataset"):
-    """Load raw time-series sequences, 0-indexed labels, and subject IDs."""
+   
     X_train = _load_signals(dataset_path, "train")
     X_test = _load_signals(dataset_path, "test")
 
-    # Shift labels from 1..6 to 0..5
-    y_train = np.loadtxt(os.path.join(dataset_path, "train", "y_train.txt"), dtype=np.int32) - 1
+    
+    y_train = np.loadtxt(os.path.join(dataset_path, "train", "y_train.txt"), dtype=np.int32) - 1  #ta3del indexing to start from 0
     y_test = np.loadtxt(os.path.join(dataset_path, "test", "y_test.txt"), dtype=np.int32) - 1
 
-    subjects_train = np.loadtxt(os.path.join(dataset_path, "train", "subject_train.txt"), dtype=np.int32)
+    subjects_train = np.loadtxt(os.path.join(dataset_path, "train", "subject_train.txt"), dtype=np.int32) 
     subjects_test = np.loadtxt(os.path.join(dataset_path, "test", "subject_test.txt"), dtype=np.int32)
 
     return X_train, y_train, subjects_train, X_test, y_test, subjects_test
