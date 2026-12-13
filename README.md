@@ -14,7 +14,7 @@ pip install -r requirements.txt
 Download dataset into `data/UCI HAR Dataset/`:
 [https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones)
 
-## Team Branches (branch off `dev`)
+## Team Branches 
 | Member | Branch | Files |
 | :--- | :--- | :--- |
 | Member 1 | `feature/data-eda` | `src/data_loader.py`, `notebooks/01_eda.ipynb` |
