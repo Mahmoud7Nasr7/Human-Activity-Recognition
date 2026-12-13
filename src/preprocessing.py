@@ -10,8 +10,7 @@ def split_train_val_by_subject(
     val_size: float = 0.2,
     random_state: int = 42,
 ):
-    """Split train set into train and validation sets with zero subject overlap."""
-    gss = GroupShuffleSplit(n_splits=1, test_size=val_size, random_state=random_state)
+    gss = GroupShuffleSplit(n_splits=1, test_size=val_size, random_state=random_state)  #Split train set into train and validation sets
     train_idx, val_idx = next(gss.split(X_train, y_train, groups=subjects_train))
 
     return (
