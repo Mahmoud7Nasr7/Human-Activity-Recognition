@@ -1,16 +1,14 @@
-# Python
 __pycache__/
 *.py[cod]
+.venv/
 venv/
-env/
-.env
 .ipynb_checkpoints/
+results/saved_models/*.pt
+results/figures/*.png
+# Dataset
+data/UCI HAR Dataset/
+data/*.names
 
-# Dataset (local only)
-data/*
+# Keep dataset directory structure
+!data/
 !data/.gitkeep
-*.zip
-
-# Saved models
-results/saved_models/*.h5
-results/saved_models/*.keras
